@@ -1,7 +1,8 @@
 [project]
 name = "gbmaker"
-version = "0.2.0"
+version = "0.3.0"
 description = "A grain boundary generator built on top of pymatgen"
+readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
@@ -13,6 +14,13 @@ dependencies = [
 vis = [
     "vtk>=9.4.1",
 ]
+test = [
+    "pytest>=8",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
 tutorial = [
     "ase>=3.24.0",
     "jupyterlab>=4.3.6",
@@ -22,3 +30,15 @@ tutorial = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["examples: runs the scripts in examples/ (slower)"]
+
+[tool.ruff]
+line-length = 88
+extend-exclude = ["tutorial"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905", "E741", "UP006", "UP035", "UP045", "UP007", "B006", "B008"]

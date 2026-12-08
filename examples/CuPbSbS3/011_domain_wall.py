@@ -1,6 +1,5 @@
 from gbmaker import GrainGenerator, GrainBoundary
 from pymatgen.core import Structure
-from pymatgen.vis.structure_vtk import MultiStructuresVis
 
 # load the bulk cell
 bulk = Structure.from_file("./POSCAR-bulk")
@@ -9,10 +8,11 @@ bulk = Structure.from_file("./POSCAR-bulk")
 gg = GrainGenerator(bulk, [0, 1, 1], orthogonal_c=True)
 grains = gg.get_grains()
 
-# view the grains
-view = MultiStructuresVis()
-view.set_structures(grains)
-view.show()
+# Optionally view the terminations (needs VTK: pip install .[vis])
+# from pymatgen.vis.structure_vtk import MultiStructuresVis
+# view = MultiStructuresVis()
+# view.set_structures([g.get_structure() for g in grains])
+# view.show()
 
 # orthogonalise the c-vector so that each boundary is symmetric
 for i, g in enumerate(grains):

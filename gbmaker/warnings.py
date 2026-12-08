@@ -1,20 +1,35 @@
+"""Warnings raised by GBMaker.
+
+All warnings use the :class:`GBMakerWarning` category so they can be filtered
+without affecting warnings from other packages, e.g.::
+
+    import warnings
+    from gbmaker.warnings import GBMakerWarning
+
+    warnings.simplefilter("ignore", GBMakerWarning)
+"""
+
 import warnings
+
 from pymatgen.core import Structure
 
 
-def formatwarning(
-    message,
-    catagory,
-    *_,
-):
-    return f"{catagory.__name__}\n{message}\n"
-
-
-warnings.formatwarning = formatwarning
+class GBMakerWarning(UserWarning):
+    """Category for all warnings raised by GBMaker."""
 
 
 class Warnings:
+    """Helpers that emit GBMaker's standard warnings."""
+
     @classmethod
     def UnitCell(cls, unit_cell: Structure):
-        warnings.warn(f"Non-conventional unit cell supplied, using:\n{unit_cell}")
-        return
+        """Warn that the supplied bulk cell is not the conventional standard cell."""
+        warnings.warn(
+            "The supplied bulk cell is not the conventional standard cell. The "
+            "Miller index is interpreted relative to the conventional standard "
+            "cell below; pass relative_to_bulk=True to use the supplied cell "
+            "instead:\n"
+            f"{unit_cell}",
+            GBMakerWarning,
+            stacklevel=3,
+        )
